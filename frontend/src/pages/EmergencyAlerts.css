@@ -1,0 +1,139 @@
+.emergency-alerts-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.emergency-alerts-page h1 {
+  margin: 0 0 8px 0;
+  font-size: 32px;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: normal;
+}
+
+.page-description {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.no-alerts {
+  padding: 40px;
+  text-align: center;
+  background: #f8f8f8;
+  border-radius: 12px;
+}
+
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.alert-card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid #e53935;
+}
+
+.alert-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.alert-card-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.alert-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.alert-status.prepared {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.alert-status.sent {
+  background: #d4edda;
+  color: #155724;
+}
+
+.alert-status.failed {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.alert-details p {
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.location-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 16px;
+  background: #e53935;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.location-button:hover {
+  opacity: 0.9;
+}
+.status-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.status-button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sent-button {
+  background: #2e7d32;
+  color: white;
+}
+
+.sent-button:hover {
+  background: #1b5e20;
+}
+
+.failed-button {
+  background: #c62828;
+  color: white;
+}
+
+.failed-button:hover {
+  background: #8e0000;
+}
+
+.status-message {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f5f5f5;
+}

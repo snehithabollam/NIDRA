@@ -1,0 +1,37 @@
+.report-alert-section {
+  margin-top: 25px;
+  padding: 22px;
+  background: white;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.report-alert-section h3 {
+  color: #111827;
+}
+
+.report-alert-section p {
+  color: #64748b;
+  margin: 6px 0 15px;
+}
+
+.report-alert-section button {
+  border: none;
+  background: #111827;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.retry-button {
+  margin-top: 15px;
+  border: none;
+  background: #111827;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
