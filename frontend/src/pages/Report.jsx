@@ -121,14 +121,21 @@ function Report() {
     <div className="report-page">
 
       <div className="report-header">
-        <div>
-          <h1>📢 Report a Safety Issue</h1>
-          <p>
-            Help make your community safer by reporting incidents or
-            unsafe situations.
-          </p>
-        </div>
-      </div>
+  <div>
+    <h1>📢 Report a Safety Issue</h1>
+    <p>
+      Help make your community safer by reporting incidents or
+      unsafe situations.
+    </p>
+  </div>
+
+  <button
+    className="dashboard-button"
+    onClick={() => navigate("/dashboard")}
+  >
+    🏠 Dashboard
+  </button>
+</div>
 
       {!submitted ? (
 

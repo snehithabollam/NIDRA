@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   getEmergencies,
   getReports,
@@ -8,6 +9,7 @@ import {
 import "./Insights.css";
 
 function Insights() {
+  const navigate = useNavigate();
   const [stats, setStats] = useState({
     emergencies: 0,
     reports: 0,
@@ -75,13 +77,20 @@ function Insights() {
   return (
     <div className="insights-page">
       <div className="insights-header">
-        <div>
-          <h1>📊 NIDRA Insights</h1>
-          <p>
-            A quick overview of your safety activity.
-          </p>
-        </div>
-      </div>
+  <div>
+    <h1>📊 NIDRA Insights</h1>
+    <p>
+      A quick overview of your safety activity.
+    </p>
+  </div>
+
+  <button
+    className="dashboard-button"
+    onClick={() => navigate("/dashboard")}
+  >
+    🏠 Dashboard
+  </button>
+</div>
 
       <div className="stats-grid">
         <div className="stat-card">

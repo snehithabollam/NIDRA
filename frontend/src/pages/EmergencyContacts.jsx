@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   createContact,
   getContacts,
@@ -8,6 +9,7 @@ import {
 import "./EmergencyContacts.css";
 
 function EmergencyContacts() {
+  const navigate = useNavigate();
   const [contacts, setContacts] = useState([]);
   const [form, setForm] = useState({
     name: "",
@@ -126,13 +128,20 @@ const handleUpdate = async (e) => {
   return (
     <div className="contacts-page">
       <div className="contacts-header">
-        <div>
-          <h1>👥 Emergency Contacts</h1>
-          <p>
-            Add trusted people who can be contacted during an emergency.
-          </p>
-        </div>
-      </div>
+  <div>
+    <h1>👥 Emergency Contacts</h1>
+    <p>
+      Add trusted people who can be contacted during an emergency.
+    </p>
+  </div>
+
+  <button
+    className="dashboard-button"
+    onClick={() => navigate("/dashboard")}
+  >
+    🏠 Dashboard
+  </button>
+</div>
 
       <div className="contacts-layout">
 

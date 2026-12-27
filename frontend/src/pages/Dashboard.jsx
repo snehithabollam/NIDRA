@@ -12,11 +12,20 @@ import {
   createEmergencyAlert
 } from "../services/api";
 function Dashboard() {
-  const [profileOpen, setProfileOpen] = useState(false);
   const navigate = useNavigate();
+  const [profileOpen, setProfileOpen] = useState(false);
   const handleLogout = () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to logout of NIDRA?"
+    );
+
+    if (!confirmed) return;
+
     localStorage.removeItem("token");
-    window.location.href = "/login";
+    localStorage.removeItem("name");
+    localStorage.removeItem("email");
+
+    navigate("/login", { replace: true });
   };
   const [sosLoading, setSosLoading] = useState(false);
 const [emergencies, setEmergencies] = useState([]);
@@ -211,7 +220,12 @@ const fetchNotifications = async () => {
   >
     👥 <span>Emergency Contacts</span>
   </button>
-
+<button
+  className="nav-item"
+  onClick={() => navigate("/live-location")}
+>
+  📍 <span>Live Location Sharing</span>
+</button>
   <button
     className="nav-item"
     onClick={() => navigate("/ai-assistant")}
@@ -249,7 +263,9 @@ const fetchNotifications = async () => {
   👤 My Profile
 </button>
 
-              <button>⚙️ Settings</button>
+              <button onClick={() => navigate("/settings")}>
+                ⚙️ Settings
+              </button>
 
               <button onClick={handleLogout}>
                 🚪 Logout
@@ -403,121 +419,133 @@ const fetchNotifications = async () => {
 
 
         {/* QUICK ACTIONS */}
-        <section className="quick-section">
+       
+<section className="quick-section">
 
-          <h2>Quick Actions</h2>
+  <h2>Quick Actions</h2>
 
-          <div className="feature-grid">
+  <div className="feature-grid">
 
-            <div className="feature-card">
-              <div className="feature-icon">🗺️</div>
-              <h3>Safety Map</h3>
-              <p>
-                Explore safety information and incidents around you.
-              </p>
-              <button>Open Map →</button>
-            </div>
+    <div className="feature-card">
+      <div className="feature-icon">🗺️</div>
+      <h3>Safety Map</h3>
+      <p>
+        Explore safety information and incidents around you.
+      </p>
+      <button onClick={() => navigate("/safety-map")}>
+        Open Map →
+      </button>
+    </div>
 
+    <div className="feature-card">
+      <div className="feature-icon">🧭</div>
+      <h3>Route Planner</h3>
+      <p>
+        Find a safer route to your destination.
+      </p>
+      <button onClick={() => navigate("/route-planner")}>
+        Plan Route →
+      </button>
+    </div>
 
-            <div className="feature-card">
-              <div className="feature-icon">🧭</div>
-              <h3>Route Planner</h3>
-              <p>
-                Find a safer route to your destination.
-              </p>
-              <button>Plan Route →</button>
-            </div>
+    <div className="feature-card">
+      <div className="feature-icon">🚶</div>
+      <h3>Start Journey</h3>
+      <p>
+        Track and monitor your journey in real time.
+      </p>
+      <button onClick={() => navigate("/journey")}>
+        Start Journey →
+      </button>
+    </div>
 
+    <div className="feature-card">
+      <div className="feature-icon">🚨</div>
+      <h3>Alerts</h3>
+      <p>
+        Check important safety alerts near you.
+      </p>
+      <button onClick={() => navigate("/alerts")}>
+        View Alerts →
+      </button>
+    </div>
 
-            <div className="feature-card">
-              <div className="feature-icon">🚶</div>
-              <h3>Start Journey</h3>
-              <p>
-                Track and monitor your journey in real time.
-              </p>
-              <button>Start Journey →</button>
-            </div>
+    <div className="feature-card">
+      <div className="feature-icon">📢</div>
+      <h3>Report</h3>
+      <p>
+        Report an unsafe location or incident.
+      </p>
+      <button onClick={() => navigate("/report")}>
+        Make Report →
+      </button>
+    </div>
 
+    <div className="feature-card">
+      <div className="feature-icon">👥</div>
+      <h3>Emergency Contacts</h3>
+      <p>
+        Quickly reach your trusted emergency contacts.
+      </p>
+      <button onClick={() => navigate("/contacts")}>
+        View Contacts →
+      </button>
+    </div>
 
-            <div className="feature-card">
-              <div className="feature-icon">🚨</div>
-              <h3>Alerts</h3>
-              <p>
-                Check important safety alerts near you.
-              </p>
-              <button>View Alerts →</button>
-            </div>
+  </div>
+</section>
+{/* AI ASSISTANT */}
+<section className="ai-card">
 
+  <div className="ai-icon">
+    🤖
+  </div>
 
-            <div className="feature-card">
-              <div className="feature-icon">📢</div>
-              <h3>Report</h3>
-              <p>
-                Report an unsafe location or incident.
-              </p>
-              <button>Make Report →</button>
-            </div>
+  <div>
+    <h2>NIDRA AI Assistant</h2>
+    <p>
+      Your intelligent safety companion is ready to help.
+    </p>
+  </div>
 
+  <button onClick={() => navigate("/ai-assistant")}>
+    Ask NIDRA →
+  </button>
 
-            <div className="feature-card">
-              <div className="feature-icon">👥</div>
-              <h3>Emergency Contacts</h3>
-              <p>
-                Quickly reach your trusted emergency contacts.
-              </p>
-              <button>View Contacts →</button>
-            </div>
-
-          </div>
-
-        </section>
-
-
-        {/* AI ASSISTANT */}
-        <section className="ai-card">
-
-          <div className="ai-icon">
-            🤖
-          </div>
-
-          <div>
-            <h2>NIDRA AI Assistant</h2>
-            <p>
-              Your intelligent safety companion is ready to help.
-            </p>
-          </div>
-
-          <button>
-            Ask NIDRA →
-          </button>
-
-        </section>
-
+</section>
 
         {/* INSIGHTS */}
-        <section className="insights-card">
+        
+<section className="insights-card">
 
-          <div>
-            <h2>📊 Your Safety Insights</h2>
-            <p>
-              Stay informed about your journeys and safety activity.
-            </p>
-          </div>
+  <div>
+    <h2>📊 Your Safety Insights</h2>
+    <p>
+      Stay informed about your journeys and safety activity.
+    </p>
+  </div>
 
-          <button>
-            View Insights →
-          </button>
+  <button onClick={() => navigate("/insights")}>
+    View Insights →
+  </button>
 
-        </section>
+</section>
+
 {/* EMERGENCY HISTORY */}
 <section className="emergency-history">
 
-  <div className="emergency-history-header">
-    <div>
-      <h2>🚨 Emergency History</h2>
-      <p>View your recent SOS activity.</p>
-    </div>
+  
+<div className="emergency-history-header">
+  <div>
+    <h2>🚨 Emergency History</h2>
+    <p>View your recent SOS activity.</p>
   </div>
+
+  <button onClick={() => navigate("/emergency-alerts")}>
+    View Alert History →
+  </button>
+</div>
+
 
   {emergencyLoading ? (
     <div className="emergency-empty">

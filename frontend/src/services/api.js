@@ -200,4 +200,66 @@ export const askAI = (message) => {
   );
 };
 
+// ==================== LIVE LOCATION SHARING ====================
+
+export const startLiveSharing = (sharingData) => {
+  const token = localStorage.getItem("token");
+
+  return API.post("/live-location/start", sharingData, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+};
+
+export const updateLiveLocation = (id, locationData) => {
+  const token = localStorage.getItem("token");
+
+  return API.put(`/live-location/${id}/location`, locationData, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+};
+
+export const getSharedLiveLocation = (id) => {
+  const token = localStorage.getItem("token");
+
+  return API.get(`/live-location/${id}`, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+};
+
+export const stopLiveSharing = (id) => {
+  const token = localStorage.getItem("token");
+
+  return API.put(`/live-location/${id}/stop`, {}, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+};
+// ==================== USER PROFILE ====================
+
+export const getUserProfile = () => {
+  const token = localStorage.getItem("token");
+
+  return API.get("/profile", {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+};
+
+export const updateUserProfile = (profileData) => {
+  const token = localStorage.getItem("token");
+
+  return API.put("/profile", profileData, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+};
 export default API;

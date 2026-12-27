@@ -1,13 +1,24 @@
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+
+import { useNavigate } from "react-router-dom";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup
+} from "react-leaflet";
+
 import "leaflet/dist/leaflet.css";
 import "./SafetyMap.css";
 
 function SafetyMap() {
+  const navigate = useNavigate();
+
   const position = [17.3850, 78.4867];
 
   return (
     <div className="safety-map-page">
 
+      {/* HEADER */}
       <div className="map-header">
         <div>
           <h1>🗺️ Safety Map</h1>
@@ -16,11 +27,21 @@ function SafetyMap() {
           </p>
         </div>
 
-        <button className="location-button">
-          📍 Use My Location
-        </button>
+        <div className="map-header-actions">
+          <button
+            className="dashboard-button"
+            onClick={() => navigate("/dashboard")}
+          >
+            🏠 Dashboard
+          </button>
+
+          <button className="location-button">
+            📍 Use My Location
+          </button>
+        </div>
       </div>
 
+      {/* MAP AND SAFETY PANEL */}
       <div className="map-content">
 
         <div className="map-container">
@@ -47,6 +68,7 @@ function SafetyMap() {
 
         </div>
 
+        {/* SAFETY OVERVIEW */}
         <div className="safety-panel">
 
           <h2>Safety Overview</h2>

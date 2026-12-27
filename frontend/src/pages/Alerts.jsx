@@ -70,23 +70,34 @@ function Alerts() {
     <div className="alerts-page">
 
       {/* HEADER */}
-      <div className="alerts-header">
+      {/* HEADER */}
+<div className="alerts-header">
 
-        <div>
-          <h1>🚨 Safety Alerts</h1>
+  <div>
+    <h1>🚨 Safety Alerts</h1>
 
-          <p>
-            Stay informed about reported safety issues.
-          </p>
-        </div>
+    <p>
+      Stay informed about reported safety issues.
+    </p>
+  </div>
 
-        <div className="alert-count">
-          {alerts.filter((alert) => !alert.reviewed).length}
+  <div className="alerts-header-actions">
 
-          <span>Active</span>
-        </div>
+    <div className="alert-count">
+      {alerts.filter((alert) => !alert.reviewed).length}
+      <span>Active</span>
+    </div>
 
-      </div>
+    <button
+      className="dashboard-button"
+      onClick={() => navigate("/dashboard")}
+    >
+      🏠 Dashboard
+    </button>
+
+  </div>
+
+</div>
 
 
       {/* FILTERS */}

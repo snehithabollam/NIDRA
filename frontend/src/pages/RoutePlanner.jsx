@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
   MapContainer,
@@ -101,6 +102,7 @@ function calculateSafetyScore(routeCoordinates, reports) {
 }
 
 function RoutePlanner() {
+  const navigate = useNavigate();
   const [destination, setDestination] = useState("");
   const [routeFound, setRouteFound] = useState(false);
   const [destinationCoords, setDestinationCoords] =
@@ -416,19 +418,21 @@ function RoutePlanner() {
 
       {/* ================= HEADER ================= */}
 
-      <div className="route-header">
-        <div>
+    {/* ================= HEADER ================= */}
 
-          <h1>
-            🧭 Route Planner
-          </h1>
+<div className="route-header">
+  <div>
+    <h1>🧭 Route Planner</h1>
+    <p>Find a safer route to your destination.</p>
+  </div>
 
-          <p>
-            Find a safer route to your destination.
-          </p>
-
-        </div>
-      </div>
+  <button
+    className="dashboard-button"
+    onClick={() => navigate("/dashboard")}
+  >
+    🏠 Dashboard
+  </button>
+</div>
 
       <div className="route-layout">
 

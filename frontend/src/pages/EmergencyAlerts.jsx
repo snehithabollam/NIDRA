@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   getEmergencyAlerts,
   updateEmergencyAlertStatus
@@ -6,6 +7,7 @@ import {
 import "./EmergencyAlerts.css";
 
 function EmergencyAlerts() {
+  const navigate = useNavigate();
   const [alerts, setAlerts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -52,12 +54,22 @@ const handleStatusUpdate = async (id, status) => {
 
   return (
     <div className="emergency-alerts-page">
-      <h1>🚨 Emergency Alert History</h1>
+      <div className="emergency-alerts-header">
+  <div>
+    <h1>🚨 Emergency Alert History</h1>
 
-      <p className="page-description">
-        View emergency alerts prepared for your emergency contacts.
-      </p>
+    <p className="page-description">
+      View emergency alerts prepared for your emergency contacts.
+    </p>
+  </div>
 
+  <button
+    className="dashboard-button"
+    onClick={() => navigate("/dashboard")}
+  >
+    🏠 Dashboard
+  </button>
+</div>
       {alerts.length === 0 ? (
         <div className="no-alerts">
           <h2>🛡️ No emergency alerts</h2>

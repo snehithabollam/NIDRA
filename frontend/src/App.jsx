@@ -14,6 +14,9 @@ import AIAssistant from "./pages/AIAssistant";
 import Insights from "./pages/Insights";
 import Profile from "./pages/Profile";
 import EmergencyAlerts from "./pages/EmergencyAlerts";
+import LiveLocation from "./pages/LiveLocation";
+import LiveLocationViewer from "./pages/LiveLocationViewer";
+import Settings from "./pages/Settings";
 function App() {
   return (
     <BrowserRouter>
@@ -40,6 +43,15 @@ function App() {
   path="/emergency-alerts"
   element={<EmergencyAlerts />}
 />
+<Route
+  path="/live-location"
+  element={<LiveLocation />}
+/>
+<Route
+  path="/live-location-viewer"
+  element={<LiveLocationViewer />}
+/>
+<Route path="/settings" element={<Settings />} />
 
         {/* Home */}
         <Route

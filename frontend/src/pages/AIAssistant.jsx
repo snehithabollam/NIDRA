@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { askAI } from "../services/api";
 import "./AIAssistant.css";
 
 function AIAssistant() {
+  const navigate = useNavigate();
   const [message, setMessage] = useState("");
 
   const [messages, setMessages] = useState([
@@ -62,15 +64,24 @@ function AIAssistant() {
     <div className="ai-assistant-page">
 
       <div className="ai-header">
-        <div>
-          <h1>🤖 NIDRA AI Assistant</h1>
-          <p>Your intelligent safety companion</p>
-        </div>
+  <div>
+    <h1>🤖 NIDRA AI Assistant</h1>
+    <p>Your intelligent safety companion</p>
+  </div>
 
-        <div className="ai-status">
-          🟢 Online
-        </div>
-      </div>
+  <div className="ai-header-actions">
+    <div className="ai-status">
+      🟢 Online
+    </div>
+
+    <button
+      className="dashboard-button"
+      onClick={() => navigate("/dashboard")}
+    >
+      🏠 Dashboard
+    </button>
+  </div>
+</div>
 
       <div className="ai-chat-container">
 

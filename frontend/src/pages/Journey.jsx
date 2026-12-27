@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Journey.css";
 
 function Journey() {
+  const navigate = useNavigate();
   const [journeyActive, setJourneyActive] = useState(false);
   const [destination, setDestination] = useState("");
 
@@ -25,19 +27,29 @@ function Journey() {
     <div className="journey-page">
 
       {/* HEADER */}
-      <div className="journey-header">
-        <div>
-          <h1>🚶 Journey</h1>
-          <p>Stay connected and monitored throughout your journey.</p>
-        </div>
+      {/* HEADER */}
+<div className="journey-header">
+  <div>
+    <h1>🚶 Journey</h1>
+    <p>Stay connected and monitored throughout your journey.</p>
+  </div>
 
-        {journeyActive && (
-          <div className="journey-status">
-            <span className="status-dot"></span>
-            Journey Active
-          </div>
-        )}
+  <div className="journey-header-actions">
+    {journeyActive && (
+      <div className="journey-status">
+        <span className="status-dot"></span>
+        Journey Active
       </div>
+    )}
+
+    <button
+      className="dashboard-button"
+      onClick={() => navigate("/dashboard")}
+    >
+      🏠 Dashboard
+    </button>
+  </div>
+</div>
 
       {!journeyActive ? (
 
